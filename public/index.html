@@ -48,7 +48,7 @@ button.act:disabled{opacity:.5;cursor:not-allowed}
 .side{align-self:start;background:var(--panel);border-radius:12px;padding:12px;position:sticky;top:8px}
 .loglist{display:flex;flex-direction:column;gap:6px;max-height:70vh;overflow:auto;font-size:14px;margin-top:8px}
 .loglist div{padding-bottom:5px;border-bottom:1px solid rgba(128,128,128,.3)}
-.board{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(14px,3.5vh,44px);min-width:0}
+.board{display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-width:0}
 .band{border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
 .opp{background:rgba(192,28,12,.13)}
 .me{background:rgba(47,106,168,.15)}
@@ -382,73 +382,47 @@ main{position:relative;z-index:1}
 .shint{margin:-2px 0 4px;text-align:center;font-size:11px;letter-spacing:.5px;color:#f0dfb4;opacity:.85}
 .shop .card.sel{transform:translateX(6px) scale(1.03)}
 .card.bk::after,.pb.back::after,.tmp.deck::after,.tmb::after{padding-top:4%!important;line-height:1.15}
-@media (min-width:981px){.wrap{grid-template-columns:290px 1fr 200px}.shop .col{display:grid;grid-template-columns:1fr 1fr}}
-body.fit{overflow:hidden}
 </style><style id="fluid">
-/* Zone de jeu fluide : --u = 1 px de la maquette 1440x920, mis à l'échelle selon la fenêtre */
-:root{--u:clamp(.55px,min(.0694vw,.0909vh),2.6px)}
-@media (min-width:700px){
-main{max-width:none;width:100%;padding:calc(var(--u)*16);gap:calc(var(--u)*14);padding-top:calc(var(--u)*58)}
+/* Une seule page : --u (taille d'une unité) et --sc (colonnes de la boutique) sont calculés par le script de fin de page */
+:root{--u:1px;--sc:1;--cw:calc(var(--u)*140);--ch:calc(var(--u)*170)}
+html{overflow-x:hidden}
+main{max-width:none;width:100%;padding:calc(var(--u)*12) calc(var(--u)*14);gap:calc(var(--u)*8)}
 body{font-size:calc(var(--u)*17)}
-h1{font-size:calc(var(--u)*30)}
-h3{font-size:calc(var(--u)*18)}
-.wrap{grid-template-columns:calc(var(--u)*190) minmax(0,1fr) calc(var(--u)*200);gap:calc(var(--u)*16)}
+h1{font-size:calc(var(--u)*28)}
+.sub{font-size:calc(var(--u)*14)}
+.wrap{grid-template-columns:auto minmax(0,1fr) calc(var(--u)*190);gap:calc(var(--u)*14)}
 .zone{gap:calc(var(--u)*12)}
 .row{gap:calc(var(--u)*8)}
-.band{padding:calc(var(--u)*18) calc(var(--u)*16);gap:calc(var(--u)*12)}
-.card{width:calc(var(--u)*130);height:calc(var(--u)*164);font-size:calc(var(--u)*12)}
-.card.bk{height:calc(var(--u)*164)}
-.card .cc{width:calc(var(--u)*25);height:calc(var(--u)*25);left:calc(var(--u)*3);top:calc(var(--u)*3);font-size:calc(var(--u)*14)}
-.card h4{height:calc(var(--u)*34);padding-left:calc(var(--u)*32);font-size:calc(var(--u)*13)}
-.card .art{height:calc(var(--u)*38)}
-.card .art i{font-size:calc(var(--u)*25)}
-.card .chips b{font-size:calc(var(--u)*11)}
-.card p.t{font-size:calc(var(--u)*11.5)}
-.card p.k{font-size:calc(var(--u)*9.5)}
-.shop .card{width:100%;height:calc(var(--u)*150);font-size:calc(var(--u)*11)}
-.shop .card h4{height:calc(var(--u)*30);font-size:calc(var(--u)*11);padding-left:calc(var(--u)*31)}
-.shop .card .art{height:calc(var(--u)*24)}
-.shop .card .art i{font-size:calc(var(--u)*17)}
-.shop .card p.t{font-size:calc(var(--u)*10.5)}
-.shop>h3{font-size:calc(var(--u)*22)}
-.shop .act{font-size:calc(var(--u)*14)}
-.pb{width:calc(var(--u)*80);height:calc(var(--u)*114);font-size:calc(var(--u)*13)}
-.shop .pb{width:100%;height:calc(var(--u)*44)}
-.pile{font-size:calc(var(--u)*13)}
-.hpb{height:calc(var(--u)*20)}
-.bar b{font-size:calc(var(--u)*20)}
-button.act{font-size:calc(var(--u)*16);padding:calc(var(--u)*8) calc(var(--u)*16)}
-.log{font-size:calc(var(--u)*15);padding:calc(var(--u)*10) calc(var(--u)*14);min-height:calc(var(--u)*60)}
-.loglist{font-size:calc(var(--u)*14)}
-.side{padding:calc(var(--u)*12)}
-#top{top:calc(var(--u)*12);right:calc(var(--u)*12)}
-#tc{font-size:calc(var(--u)*22)}
-body.fit{overflow-x:hidden;overflow-y:auto}
-.board{padding:calc(var(--u)*12);gap:calc(var(--u)*30)}
-.shop{margin-top:calc(var(--u)*44);padding-top:calc(var(--u)*56)}
-.shop::before{width:calc(var(--u)*150);height:calc(var(--u)*88);top:calc(var(--u)*-52);margin-left:calc(var(--u)*-75)}
-.shop>h3{padding:calc(var(--u)*6) calc(var(--u)*10)}
-.hpb{margin-top:calc(var(--u)*30)}
-.shop .col{display:flex;flex-direction:column;gap:calc(var(--u)*8)}
-.side{position:sticky;top:calc(var(--u)*8)}
-.card .chips b{font-size:calc(var(--u)*12);padding:calc(var(--u)*3) calc(var(--u)*9)}
-.shop .card .chips b{font-size:calc(var(--u)*11);padding:calc(var(--u)*2) calc(var(--u)*8)}
-.card.sm .chips b{font-size:calc(var(--u)*18);padding:calc(var(--u)*5) calc(var(--u)*16)}
-.shop .card.sm .chips b{font-size:calc(var(--u)*14);padding:calc(var(--u)*3) calc(var(--u)*12)}
-.card.sm .chips{gap:calc(var(--u)*6)}
-.shop .card.sm .chips{gap:calc(var(--u)*4)}
-.shop .pb.back::after{font-size:calc(var(--u)*9)}
+.board{padding:calc(var(--u)*12);gap:calc(var(--u)*16);border-width:calc(var(--u)*6)}
+.band{padding:calc(var(--u)*12) calc(var(--u)*14);gap:calc(var(--u)*8)}
+.mid{font-size:calc(var(--u)*17)}
+.band h3,.bar b{font-size:calc(var(--u)*20)}
+.hpb{height:calc(var(--u)*20);margin-top:calc(var(--u)*26)}
+button.act{font-size:calc(var(--u)*16);padding:calc(var(--u)*7) calc(var(--u)*14)}
+#tc{font-size:calc(var(--u)*20)}
+.card,.shop .card{width:var(--cw);height:var(--ch);font-size:calc(var(--u)*14)}
+.card .cc{width:calc(var(--u)*26);height:calc(var(--u)*26);left:calc(var(--u)*3);top:calc(var(--u)*4);font-size:calc(var(--u)*15)}
+.card h4,.shop .card h4{height:calc(var(--u)*36);padding:calc(var(--u)*3) calc(var(--u)*6) calc(var(--u)*3) calc(var(--u)*34);font-size:calc(var(--u)*15)}
+.card .art,.shop .card .art{height:calc(var(--u)*32)}
+.card .art i,.shop .card .art i{font-size:calc(var(--u)*22)}
+.card .chips b,.shop .card .chips b{font-size:calc(var(--u)*14);padding:calc(var(--u)*3) calc(var(--u)*10)}
+.card.sm .chips b,.shop .card.sm .chips b{font-size:calc(var(--u)*18);padding:calc(var(--u)*5) calc(var(--u)*14)}
+.card p.t,.shop .card p.t{font-size:calc(var(--u)*14);padding:calc(var(--u)*4) calc(var(--u)*7);line-height:1.2}
+.card p.k,.shop .card p.k{display:block;font-size:calc(var(--u)*10);padding:calc(var(--u)*2) calc(var(--u)*7) calc(var(--u)*3)}
+.card:not(.bk)::before{font-size:calc(var(--u)*14)}
+.pile{font-size:calc(var(--u)*14)}
+.pb{width:calc(var(--u)*96);height:calc(var(--u)*130);font-size:calc(var(--u)*14)}
 .pb i{font-size:calc(var(--u)*14)}
-.zone>.row{flex-wrap:nowrap;flex:1 1 0;min-width:0}
-.zone>.row .card{flex:0 1 auto;min-width:0;width:calc(var(--u)*130);max-width:none}
-.sub{font-size:calc(var(--u)*15)}
-.shop .card h4{height:calc(var(--u)*30);font-size:calc(var(--u)*12)}
-.shop .card .art{height:calc(var(--u)*34)}
-.shop .card .art i{font-size:calc(var(--u)*18)}
-.shop .card p.t{font-size:calc(var(--u)*11);padding:calc(var(--u)*3) calc(var(--u)*7)}
-.shop .card p.k{font-size:calc(var(--u)*9);padding:calc(var(--u)*2) calc(var(--u)*7) calc(var(--u)*3)}
-.shop .col{gap:calc(var(--u)*8)}
-}
+.shop{margin-top:calc(var(--u)*40);padding:calc(var(--u)*50) calc(var(--u)*10) calc(var(--u)*12);width:auto}
+.shop::before{width:calc(var(--u)*150);height:calc(var(--u)*88);top:calc(var(--u)*-52);margin-left:calc(var(--u)*-75)}
+.shop>h3{font-size:calc(var(--u)*22);padding:calc(var(--u)*5) calc(var(--u)*10)}
+.shop .col{display:grid;grid-template-columns:repeat(var(--sc),var(--cw));gap:calc(var(--u)*8);width:auto;justify-content:center}
+.shop .pb{width:100%;height:calc(var(--u)*40)}
+.shop .pb.back::after{font-size:calc(var(--u)*10)}
+.shop .act{width:100%;font-size:calc(var(--u)*15);padding:calc(var(--u)*7) calc(var(--u)*6)}
+.side{padding:calc(var(--u)*12);position:static}
+.side h3{font-size:calc(var(--u)*18)}
+.loglist{font-size:calc(var(--u)*14);max-height:calc(var(--u)*600)}
 </style>
 </head>
 <body><div id="decor">
@@ -478,7 +452,6 @@ body.fit{overflow-x:hidden;overflow-y:auto}
 <button class="act" id="mute" aria-label="Son">🔊</button><button class="act" id="anim" aria-label="Animations"></button>
 <div id="top"><span id="tc">Tour 1</span><button class="act" data-a="new">Nouvelle partie</button><button class="act" data-a="quit" style="display:none">Quitter</button></div>
 <div id="lobby"></div>
-<script src="/network.js"></script>
 <script>
 const CL={mk:['McKenzie','var(--mk)','#fff'],wr:['Windrose','var(--wr)','#fff'],ck:['Cherokee','var(--ck)','#fff'],or:['Banque','var(--or)','#2a1a10'],nt:['Neutre','#8a8a8a','#fff'],vi:['Villageois','#4a4a50','#fff']};
 const C={
@@ -635,26 +608,12 @@ function snapEv(EV){
  });
  return S;
 }
-// Ajuste le zoom du jeu pour qu'il tienne dans la hauteur de l'écran, sans scroll.
-let ZOOM=1;const MIN_ZOOM=.65; // en dessous, le texte des cartes devient illisible : on laisse scroller
-function fitApp(){
- const m=document.querySelector('main');if(!m)return;
- // La mise à l'échelle est désormais gérée en CSS (--u, bloc <style id="fluid">) : plus de zoom JS.
- if(innerWidth>=700){ZOOM=1;m.style.zoom='';m.style.maxWidth='';document.body.classList.add('fit');return}
- if(innerWidth<980||!document.querySelector('#app .wrap')){ZOOM=1;m.style.zoom='';m.style.maxWidth='';document.body.classList.remove('fit');return}
- // La largeur max grandit quand on dézoome : les rangées de cartes ne passent pas à la ligne.
- const fits=z=>{m.style.zoom=z;m.style.maxWidth=1400/z+'px';return m.getBoundingClientRect().height<=innerHeight+1};
- let z=1;
- if(!fits(1)){if(!fits(MIN_ZOOM))z=MIN_ZOOM;else{let lo=MIN_ZOOM,hi=1;for(let k=0;k<8;k++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid}z=lo}}
- const ok=fits(z);ZOOM=z;document.body.classList.toggle('fit',ok);
-}
-addEventListener('resize',()=>{if(G)fitApp()});
 function fly(n,r,to,delay,dur){
  n.classList.remove('nw','sel');n.classList.add('fly');n.removeAttribute('data-a');n.disabled=false;
- const z=ZOOM;n.style.zoom=z;n.style.width=r.width/z+'px';n.style.height=r.height/z+'px';n.style.transformOrigin='0 0';
+ n.style.width=r.width+'px';n.style.height=r.height+'px';n.style.transformOrigin='0 0';
  document.body.appendChild(n);
  const sc=Math.min(to.width/r.width,to.height/r.height),tx=to.left+(to.width-r.width*sc)/2,ty=to.top+(to.height-r.height*sc)/2;
- const an=n.animate([{transform:'translate('+r.left/z+'px,'+r.top/z+'px) scale(1)',opacity:1},{transform:'translate('+tx/z+'px,'+ty/z+'px) scale('+sc+')',opacity:.85}],{duration:dur||650,delay:delay||0,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'});
+ const an=n.animate([{transform:'translate('+r.left+'px,'+r.top+'px) scale(1)',opacity:1},{transform:'translate('+tx+'px,'+ty+'px) scale('+sc+')',opacity:.85}],{duration:dur||650,delay:delay||0,easing:'cubic-bezier(.45,0,.2,1)',fill:'both'});
  an.onfinish=()=>n.remove();
 }
 const pileEl=(i,w)=>document.querySelector(zoneOf(i)+' .zone>.pile:'+(w=='deck'?'first':'last')+'-child .pb');
@@ -673,10 +632,10 @@ function launchDraw(u,i){
  const el=document.querySelector('[data-u="'+u+'"]'),dk=pileEl(i,'deck');
  if(!el||!dk||!HID.has(u)){revealDraw(u);return}
  const sr=el.getBoundingClientRect(),dr=dk.getBoundingClientRect(),n=document.createElement('div');
- const z=ZOOM;n.className='card bk fly dfl';n.style.zoom=z;n.style.width=sr.width/z+'px';n.style.height=sr.height/z+'px';n.style.transformOrigin='0 0';document.body.appendChild(n);
+ n.className='card bk fly dfl';n.style.width=sr.width+'px';n.style.height=sr.height+'px';n.style.transformOrigin='0 0';document.body.appendChild(n);
  let done=false;const fin=()=>{if(done)return;done=true;n.remove();revealDraw(u,1)};
  const s0=Math.min(dr.width/sr.width,dr.height/sr.height),x0=dr.left+(dr.width-sr.width*s0)/2,y0=dr.top+(dr.height-sr.height*s0)/2;
- const an=n.animate([{transform:'translate('+x0/z+'px,'+y0/z+'px) scale('+s0+')'},{transform:'translate('+sr.left/z+'px,'+sr.top/z+'px) scale(1)'}],{duration:520,easing:'cubic-bezier(.3,.7,.25,1)',fill:'both'});
+ const an=n.animate([{transform:'translate('+x0+'px,'+y0+'px) scale('+s0+')'},{transform:'translate('+sr.left+'px,'+sr.top+'px) scale(1)'}],{duration:520,easing:'cubic-bezier(.3,.7,.25,1)',fill:'both'});
  an.addEventListener('finish',fin);DT.push(setTimeout(fin,1000));sfx('deal');
 }
 function playEv(EV,S,PD){
@@ -685,7 +644,7 @@ function playEv(EV,S,PD){
   if(e.k=='buy'){const s=S.buy[e.m],to=pileEl(e.i,'disc');if(s&&to){fly(s.n,s.r,to.getBoundingClientRect(),d);reg(d,650);setTimeout(()=>{burstEl(to,'#ffd24a',12,{r:1,d:55,s:6});sfx('coin',2)},d+560)}d+=140}
   else if(e.k=='disc'){const to=pileEl(e.i,'disc'),a=S.disc[e.i]||[];if(to)a.forEach((s,k)=>fly(s.n,s.r,to.getBoundingClientRect(),d+k*110));if(to&&a.length)reg(d+(a.length-1)*110,650);d+=a.length*110}
   else if(e.k=='shuf'){const st=Math.max(d,end),a=pileEl(e.i,'disc'),b=pileEl(e.i,'deck');if(a&&b){const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),m=Math.min(e.n,8);for(let k=0;k<m;k++){const n=document.createElement('div');n.className='pb back';fly(n,ra,rb,st+k*70,600)}sfx('shuffle');reg(st+(m-1)*70,600)}d=st+250}
-  else if(e.k=='drop'){const to=pileEl(e.i,'disc'),row=document.querySelector(zoneOf(e.i)+' .row');if(to&&row&&C[e.id]){const rr=row.getBoundingClientRect(),w=document.createElement('div');w.innerHTML=cardHtml(e.id,'x',0,2);fly(w.firstChild,{left:rr.left+rr.width/2-65*ZOOM,top:rr.top,width:130*ZOOM,height:150*ZOOM},to.getBoundingClientRect(),d,600);reg(d,600)}d+=100}
+  else if(e.k=='drop'){const to=pileEl(e.i,'disc'),row=document.querySelector(zoneOf(e.i)+' .row');if(to&&row&&C[e.id]){const rr=row.getBoundingClientRect(),w=document.createElement('div');w.innerHTML=cardHtml(e.id,'x',0,2);fly(w.firstChild,{left:rr.left+rr.width/2-65,top:rr.top,width:130,height:150},to.getBoundingClientRect(),d,600);reg(d,600)}d+=100}
  });
  const c=[0,0];(PD||[]).forEach(q=>{const t=end+c[q.i]*130+q.i*60;c[q.i]++;DT.push(setTimeout(()=>launchDraw(q.u,q.i),t))});
 }
@@ -718,7 +677,7 @@ function render(){
  </div>
  <aside class="side"><h3>Historique</h3><div class="loglist">${G.log.map(l=>`<div>${l}</div>`).join('')}</div></aside>
  </div>`;
- fitApp();const bars=document.querySelectorAll('.hpb i');
+ const bars=document.querySelectorAll('.hpb i');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(bars[0])bars[0].style.width=op.hp*100/40+'%';if(bars[1])bars[1].style.width=me.hp*100/40+'%'}));
  const fl=(s,t,c)=>{const b=document.querySelector(s);if(!b)return;const e=document.createElement('span');e.className='fl '+c;e.textContent=t;setTimeout(()=>e.remove(),2300);b.appendChild(e)};
  const ac=(s,c)=>{const e=document.querySelector(s);if(e){e.classList.add(c);setTimeout(()=>e.classList.remove(c),700)}};
@@ -745,16 +704,11 @@ function render(){
  if(MODE=='ai')aiKick();
 }
 let MY=0,NR=null,CN=null,PR=null,ROLE=null,GP=null,VER=0,EP=Math.random().toString(36).slice(2,8),EPg=null,LV=null,LS={m:'menu',msg:''},MODE=null,QM=null,ENDT=null,ENDSHOW=false,OPL=false;
-// Cloudflare TURN credentials are requested before multiplayer starts.
-const PCFG={config:{iceServers:[],iceTransportPolicy:new URLSearchParams(location.search).get('relay')==='1'?'relay':'all'}};
-let CF_CONNECTING=false;
-async function prepareCloudflareNetwork(){
- if(CF_CONNECTING)return false;
- CF_CONNECTING=true;
- try{PCFG.config.iceServers=await CloudflareNetwork.iceServers();return true}
- catch(e){failBack(e.message||'Connexion réseau impossible.');return false}
- finally{CF_CONNECTING=false}
-}
+// Serveurs ICE : STUN gratuits. Pour les réseaux stricts (4G, pare-feu), ajoute ici un serveur TURN :
+// {urls:'turn:...',username:'...',credential:'...'}
+const U='06e5bf9aaba24f4da30590d8',P='UxFu8JUF9mmw1Yb0';
+const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.relay.metered.ca:80'},{urls:'turn:global.relay.metered.ca:80',username:U,credential:P},{urls:'turn:global.relay.metered.ca:80?transport=tcp',username:U,credential:P},{urls:'turn:global.relay.metered.ca:443',username:U,credential:P},{urls:'turns:global.relay.metered.ca:443?transport=tcp',username:U,credential:P}];
+const PCFG={config:{iceServers:ICE}};
 const ROOMS='abcdefghjkmnpqrstuvwxyz23456789';
 /* ===== Questionnaire de fin de partie (Google Forms) =====
  1. Lance le script « creer-formulaire.gs » sur https://script.google.com (voir le fichier).
@@ -901,8 +855,7 @@ function guestOn(p,id,fail,ms){
   c.on('close',()=>{if(!done)f('closed');else if(PR===p){if(G&&G.over!=null){OPL=true;ENDSHOW=true;endPanel()}else failBack('Connexion perdue avec l’hôte.')}});
  });
 }
-async function connect(code,role){
- if(!(await prepareCloudflareNetwork()))return;
+function connect(code,role){
  if(typeof Peer=='undefined'){failBack(NOLIB);return}
  const id='wdbwest-'+code;MODE='code';
  if(role=='host'){
@@ -933,8 +886,7 @@ const QMN=8;
 function qmStatus(s){LS.st=s;const e=document.getElementById('qmst');if(e)e.textContent=s}
 function qmStop(){if(!QM)return;clearTimeout(QM.t);clearInterval(QM.iv);QM=null}
 function qmKill(){const p=PR;PR=null;CN=null;ROLE=null;try{p&&p.destroy()}catch(e){}}
-async function qmStart(){
- if(!(await prepareCloudflareNetwork()))return;
+function qmStart(){
  if(typeof Peer=='undefined'){failBack(NOLIB);return}
  qmStop();qmKill();MODE='qm';
  const q=QM={t:null,iv:null,t0:Date.now()};
@@ -1092,4 +1044,20 @@ async function tutoGo(n){
 }
 
 lobby();
-</script></body></html>
+</script><script>
+/* Ajuste la taille des cartes et le nombre de colonnes de la boutique pour que tout le jeu tienne dans la fenêtre, sans défilement. */
+(function(){
+ const R=document.documentElement,A=()=>document.querySelector('main');
+ const ok=()=>A().getBoundingClientRect().height<=innerHeight+.5&&R.scrollWidth<=innerWidth+.5;
+ const set=(u,c)=>{R.style.setProperty('--u',u+'px');R.style.setProperty('--sc',c)};
+ function best(c){let lo=.35,hi=2.4;set(hi,c);if(ok())return hi;for(let i=0;i<11;i++){const m=(lo+hi)/2;set(m,c);ok()?lo=m:hi=m}return lo}
+ function fit(){const a=best(1),b=best(2),c=(a>=b*.85)?1:2;set(c==1?a:b,c)}
+ let fitted=false,raf=0;
+ const tick=()=>{raf=0;if(!document.querySelector('#app .wrap')){fitted=false;return}if(!fitted){fitted=true;fit()}else if(!ok())fit()};
+ const sched=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ new MutationObserver(sched).observe(document.getElementById('app'),{childList:true,subtree:true});
+ addEventListener('resize',()=>{fitted=false;sched()});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitted=false;sched()});
+})();
+</script>
+</body></html>
