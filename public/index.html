@@ -382,51 +382,7 @@ main{position:relative;z-index:1}
 .shint{margin:-2px 0 4px;text-align:center;font-size:11px;letter-spacing:.5px;color:#f0dfb4;opacity:.85}
 .shop .card.sel{transform:translateX(6px) scale(1.03)}
 .card.bk::after,.pb.back::after,.tmp.deck::after,.tmb::after{padding-top:4%!important;line-height:1.15}
-</style><style id="fluid">
-/* Une seule page : --u (taille d'une unité) et --sc (colonnes de la boutique) sont calculés par le script de fin de page */
-:root{--u:1px;--sc:1;--cw:calc(var(--u)*140);--ch:calc(var(--u)*170)}
-html{overflow-x:hidden}
-main{max-width:none;width:100%;padding:calc(var(--u)*12) calc(var(--u)*14);gap:calc(var(--u)*8)}
-body{font-size:calc(var(--u)*17)}
-h1{font-size:calc(var(--u)*28)}
-.sub{font-size:calc(var(--u)*14)}
-.wrap{grid-template-columns:auto minmax(0,1fr) calc(var(--u)*190);gap:calc(var(--u)*14)}
-.zone{gap:calc(var(--u)*12)}
-.row{gap:calc(var(--u)*8)}
-.board{padding:calc(var(--u)*12);gap:calc(var(--u)*16);border-width:calc(var(--u)*6)}
-.band{padding:calc(var(--u)*12) calc(var(--u)*14);gap:calc(var(--u)*8)}
-.mid{font-size:calc(var(--u)*17)}
-.band h3,.bar b{font-size:calc(var(--u)*20)}
-.hpb{height:calc(var(--u)*20);margin-top:calc(var(--u)*26)}
-button.act{font-size:calc(var(--u)*16);padding:calc(var(--u)*7) calc(var(--u)*14)}
-#tc{font-size:calc(var(--u)*20)}
-.card,.shop .card{width:var(--cw);height:var(--ch);font-size:calc(var(--u)*14)}
-.card .cc{width:calc(var(--u)*26);height:calc(var(--u)*26);left:calc(var(--u)*3);top:calc(var(--u)*4);font-size:calc(var(--u)*15)}
-.card h4,.shop .card h4{height:calc(var(--u)*36);padding:calc(var(--u)*3) calc(var(--u)*6) calc(var(--u)*3) calc(var(--u)*34);font-size:calc(var(--u)*15)}
-.card .art,.shop .card .art{height:calc(var(--u)*32)}
-.card .art i,.shop .card .art i{font-size:calc(var(--u)*22)}
-.card .chips b,.shop .card .chips b{font-size:calc(var(--u)*14);padding:calc(var(--u)*3) calc(var(--u)*10)}
-.card.sm .chips b,.shop .card.sm .chips b{font-size:calc(var(--u)*18);padding:calc(var(--u)*5) calc(var(--u)*14)}
-.card p.t,.shop .card p.t{font-size:calc(var(--u)*14);padding:calc(var(--u)*4) calc(var(--u)*7);line-height:1.2}
-.card p.k,.shop .card p.k{display:block;font-size:calc(var(--u)*10);padding:calc(var(--u)*2) calc(var(--u)*7) calc(var(--u)*3)}
-.card:not(.bk)::before{font-size:calc(var(--u)*14)}
-.pile{font-size:calc(var(--u)*14)}
-.pb{width:calc(var(--u)*96);height:calc(var(--u)*130);font-size:calc(var(--u)*14)}
-.pb i{font-size:calc(var(--u)*14)}
-.shop{margin-top:calc(var(--u)*40);padding:calc(var(--u)*50) calc(var(--u)*10) calc(var(--u)*12);width:auto}
-.shop::before{width:calc(var(--u)*150);height:calc(var(--u)*88);top:calc(var(--u)*-52);margin-left:calc(var(--u)*-75)}
-.shop>h3{font-size:calc(var(--u)*22);padding:calc(var(--u)*5) calc(var(--u)*10)}
-.shop .col{display:grid;grid-template-columns:repeat(var(--sc),var(--cw));gap:calc(var(--u)*8);width:auto;justify-content:center}
-.shop .pb{width:100%;height:calc(var(--u)*40)}
-.shop .pb.back::after{font-size:calc(var(--u)*10)}
-.shop .act{width:100%;font-size:calc(var(--u)*15);padding:calc(var(--u)*7) calc(var(--u)*6)}
-.side{padding:calc(var(--u)*12);position:static}
-.side h3{font-size:calc(var(--u)*18)}
-.loglist{font-size:calc(var(--u)*14);max-height:calc(var(--u)*600)}
-.card,.shop .card{flex:none;aspect-ratio:140/170}
-.zone>.row{justify-content:center}
-</style>
-</head>
+</style></head>
 <body><div id="decor">
 <div class="wanted"><b>WANTED</b><span>DEAD OR ALIVE</span><i>★</i></div>
 <svg class="hat" viewBox="0 0 860 760"><defs><radialGradient id="hb" cx="42%" cy="38%" r="75%"><stop offset="0" stop-color="#7a5230"/><stop offset="1" stop-color="#2c180a"/></radialGradient><radialGradient id="hc" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#8a6038"/><stop offset="1" stop-color="#3a2210"/></radialGradient></defs>
@@ -1046,20 +1002,4 @@ async function tutoGo(n){
 }
 
 lobby();
-</script><script>
-/* Ajuste la taille des cartes et le nombre de colonnes de la boutique pour que tout le jeu tienne dans la fenêtre, sans défilement. */
-(function(){
- const R=document.documentElement,A=()=>document.querySelector('main');
- const ok=()=>A().getBoundingClientRect().height<=innerHeight+.5&&R.scrollWidth<=innerWidth+.5;
- const set=(u,c)=>{R.style.setProperty('--u',u+'px');R.style.setProperty('--sc',c)};
- function best(c){let lo=.35,hi=1;set(hi,c);if(ok())return hi;for(let i=0;i<11;i++){const m=(lo+hi)/2;set(m,c);ok()?lo=m:hi=m}return lo}
- function fit(){const a=best(1),b=best(2),c=(a>=b*.85)?1:2;set(c==1?a:b,c)}
- let fitted=false,raf=0;
- const tick=()=>{raf=0;if(!document.querySelector('#app .wrap')){fitted=false;return}if(!fitted){fitted=true;fit()}else if(!ok())fit()};
- const sched=()=>{if(!raf)raf=requestAnimationFrame(tick)};
- new MutationObserver(sched).observe(document.getElementById('app'),{childList:true,subtree:true});
- addEventListener('resize',()=>{fitted=false;sched()});
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitted=false;sched()});
-})();
-</script>
-</body></html>
+</script></body></html>
