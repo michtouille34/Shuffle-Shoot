@@ -386,13 +386,13 @@ main{position:relative;z-index:1}
 body.fit{overflow:hidden}
 </style><style id="fluid">
 /* Zone de jeu fluide : --u = 1 px de la maquette 1440x920, mis à l'échelle selon la fenêtre */
-:root{--u:clamp(.62px,min(.0694vw,.0960vh),2.6px)}
+:root{--u:clamp(.55px,min(.0694vw,.0909vh),2.6px)}
 @media (min-width:700px){
 main{max-width:none;width:100%;padding:calc(var(--u)*16);gap:calc(var(--u)*14);padding-top:calc(var(--u)*58)}
 body{font-size:calc(var(--u)*17)}
 h1{font-size:calc(var(--u)*30)}
 h3{font-size:calc(var(--u)*18)}
-.wrap{grid-template-columns:16% minmax(0,1fr) 14.3%;gap:calc(var(--u)*16)}
+.wrap{grid-template-columns:calc(var(--u)*190) minmax(0,1fr) calc(var(--u)*200);gap:calc(var(--u)*16)}
 .zone{gap:calc(var(--u)*12)}
 .row{gap:calc(var(--u)*8)}
 .band{padding:calc(var(--u)*18) calc(var(--u)*16);gap:calc(var(--u)*12)}
@@ -405,7 +405,7 @@ h3{font-size:calc(var(--u)*18)}
 .card .chips b{font-size:calc(var(--u)*11)}
 .card p.t{font-size:calc(var(--u)*11.5)}
 .card p.k{font-size:calc(var(--u)*9.5)}
-.shop .card{width:100%;height:calc(var(--u)*78);font-size:calc(var(--u)*11)}
+.shop .card{width:100%;height:calc(var(--u)*150);font-size:calc(var(--u)*11)}
 .shop .card h4{height:calc(var(--u)*30);font-size:calc(var(--u)*11);padding-left:calc(var(--u)*31)}
 .shop .card .art{height:calc(var(--u)*24)}
 .shop .card .art i{font-size:calc(var(--u)*17)}
@@ -440,14 +440,14 @@ body.fit{overflow-x:hidden;overflow-y:auto}
 .shop .pb.back::after{font-size:calc(var(--u)*9)}
 .pb i{font-size:calc(var(--u)*14)}
 .zone>.row{flex-wrap:nowrap;flex:1 1 0;min-width:0}
-.zone>.row .card{flex:1 1 0;min-width:0;width:auto;max-width:calc(var(--u)*130)}
+.zone>.row .card{flex:0 1 auto;min-width:0;width:calc(var(--u)*130);max-width:none}
 .sub{font-size:calc(var(--u)*15)}
-.shop .card h4{height:calc(var(--u)*24);font-size:calc(var(--u)*11)}
-.shop .card .art{height:calc(var(--u)*20)}
-.shop .card .art i{font-size:calc(var(--u)*14)}
-.shop .card p.t{font-size:calc(var(--u)*9.5);padding:calc(var(--u)*2) calc(var(--u)*6)}
-.shop .card p.k{font-size:calc(var(--u)*8.5);padding:calc(var(--u)*1) calc(var(--u)*7) calc(var(--u)*2)}
-.shop .col{gap:calc(var(--u)*6)}
+.shop .card h4{height:calc(var(--u)*30);font-size:calc(var(--u)*12)}
+.shop .card .art{height:calc(var(--u)*34)}
+.shop .card .art i{font-size:calc(var(--u)*18)}
+.shop .card p.t{font-size:calc(var(--u)*11);padding:calc(var(--u)*3) calc(var(--u)*7)}
+.shop .card p.k{font-size:calc(var(--u)*9);padding:calc(var(--u)*2) calc(var(--u)*7) calc(var(--u)*3)}
+.shop .col{gap:calc(var(--u)*8)}
 }
 </style>
 </head>
