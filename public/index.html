@@ -384,7 +384,68 @@ main{position:relative;z-index:1}
 .card.bk::after,.pb.back::after,.tmp.deck::after,.tmb::after{padding-top:4%!important;line-height:1.15}
 @media (min-width:981px){.wrap{grid-template-columns:290px 1fr 200px}.shop .col{display:grid;grid-template-columns:1fr 1fr}}
 body.fit{overflow:hidden}
-</style></head>
+</style><style id="fluid">
+/* Zone de jeu fluide : --u = 1 px de la maquette 1440x920, mis à l'échelle selon la fenêtre */
+:root{--u:clamp(.62px,min(.0694vw,.0960vh),2.6px)}
+@media (min-width:700px){
+main{max-width:none;width:100%;padding:calc(var(--u)*16);gap:calc(var(--u)*14);padding-top:calc(var(--u)*58)}
+body{font-size:calc(var(--u)*17)}
+h1{font-size:calc(var(--u)*30)}
+h3{font-size:calc(var(--u)*18)}
+.wrap{grid-template-columns:20.7% minmax(0,1fr) 14.3%;gap:calc(var(--u)*16)}
+.zone{gap:calc(var(--u)*12)}
+.row{gap:calc(var(--u)*8)}
+.band{padding:calc(var(--u)*18) calc(var(--u)*16);gap:calc(var(--u)*12)}
+.card{width:calc(var(--u)*130);height:calc(var(--u)*164);font-size:calc(var(--u)*12)}
+.card.bk{height:calc(var(--u)*164)}
+.card .cc{width:calc(var(--u)*25);height:calc(var(--u)*25);left:calc(var(--u)*3);top:calc(var(--u)*3);font-size:calc(var(--u)*14)}
+.card h4{height:calc(var(--u)*34);padding-left:calc(var(--u)*32);font-size:calc(var(--u)*13)}
+.card .art{height:calc(var(--u)*38)}
+.card .art i{font-size:calc(var(--u)*25)}
+.card .chips b{font-size:calc(var(--u)*11)}
+.card p.t{font-size:calc(var(--u)*11.5)}
+.card p.k{font-size:calc(var(--u)*9.5)}
+.shop .card{width:100%;height:calc(var(--u)*112);font-size:calc(var(--u)*11)}
+.shop .card h4{height:calc(var(--u)*30);font-size:calc(var(--u)*11);padding-left:calc(var(--u)*31)}
+.shop .card .art{height:calc(var(--u)*24)}
+.shop .card .art i{font-size:calc(var(--u)*17)}
+.shop .card p.t{font-size:calc(var(--u)*10.5)}
+.shop>h3{font-size:calc(var(--u)*22)}
+.shop .act{font-size:calc(var(--u)*14)}
+.pb{width:calc(var(--u)*80);height:calc(var(--u)*114);font-size:calc(var(--u)*13)}
+.shop .pb{width:100%;height:calc(var(--u)*44)}
+.pile{font-size:calc(var(--u)*13)}
+.hpb{height:calc(var(--u)*20)}
+.bar b{font-size:calc(var(--u)*20)}
+button.act{font-size:calc(var(--u)*16);padding:calc(var(--u)*8) calc(var(--u)*16)}
+.log{font-size:calc(var(--u)*15);padding:calc(var(--u)*10) calc(var(--u)*14);min-height:calc(var(--u)*60)}
+.loglist{font-size:calc(var(--u)*14)}
+.side{padding:calc(var(--u)*12)}
+#top{top:calc(var(--u)*12);right:calc(var(--u)*12)}
+#tc{font-size:calc(var(--u)*22)}
+body.fit{overflow-x:hidden;overflow-y:auto}
+.board{padding:calc(var(--u)*12);gap:calc(var(--u)*30)}
+.shop{margin-top:calc(var(--u)*44);padding-top:calc(var(--u)*56)}
+.shop::before{width:calc(var(--u)*150);height:calc(var(--u)*88);top:calc(var(--u)*-52);margin-left:calc(var(--u)*-75)}
+.shop>h3{padding:calc(var(--u)*6) calc(var(--u)*10)}
+.hpb{margin-top:calc(var(--u)*30)}
+.shop .col{display:grid;grid-template-columns:1fr 1fr;flex-direction:initial}
+.shop .card p.k{display:none}
+.side{position:sticky;top:calc(var(--u)*8)}
+.card .chips b{font-size:calc(var(--u)*12);padding:calc(var(--u)*3) calc(var(--u)*9)}
+.shop .card .chips b{font-size:calc(var(--u)*11);padding:calc(var(--u)*2) calc(var(--u)*8)}
+.card.sm .chips b{font-size:calc(var(--u)*18);padding:calc(var(--u)*5) calc(var(--u)*16)}
+.shop .card.sm .chips b{font-size:calc(var(--u)*14);padding:calc(var(--u)*3) calc(var(--u)*12)}
+.card.sm .chips{gap:calc(var(--u)*6)}
+.shop .card.sm .chips{gap:calc(var(--u)*4)}
+.shop .pb.back::after{font-size:calc(var(--u)*9)}
+.pb i{font-size:calc(var(--u)*14)}
+.zone>.row{flex-wrap:nowrap;flex:1 1 0;min-width:0}
+.zone>.row .card{flex:1 1 0;min-width:0;width:auto;max-width:calc(var(--u)*130)}
+.sub{font-size:calc(var(--u)*15)}
+}
+</style>
+</head>
 <body><div id="decor">
 <div class="wanted"><b>WANTED</b><span>DEAD OR ALIVE</span><i>★</i></div>
 <svg class="hat" viewBox="0 0 860 760"><defs><radialGradient id="hb" cx="42%" cy="38%" r="75%"><stop offset="0" stop-color="#7a5230"/><stop offset="1" stop-color="#2c180a"/></radialGradient><radialGradient id="hc" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#8a6038"/><stop offset="1" stop-color="#3a2210"/></radialGradient></defs>
@@ -573,6 +634,8 @@ function snapEv(EV){
 let ZOOM=1;const MIN_ZOOM=.65; // en dessous, le texte des cartes devient illisible : on laisse scroller
 function fitApp(){
  const m=document.querySelector('main');if(!m)return;
+ // La mise à l'échelle est désormais gérée en CSS (--u, bloc <style id="fluid">) : plus de zoom JS.
+ if(innerWidth>=700){ZOOM=1;m.style.zoom='';m.style.maxWidth='';document.body.classList.add('fit');return}
  if(innerWidth<980||!document.querySelector('#app .wrap')){ZOOM=1;m.style.zoom='';m.style.maxWidth='';document.body.classList.remove('fit');return}
  // La largeur max grandit quand on dézoome : les rangées de cartes ne passent pas à la ligne.
  const fits=z=>{m.style.zoom=z;m.style.maxWidth=1400/z+'px';return m.getBoundingClientRect().height<=innerHeight+1};
