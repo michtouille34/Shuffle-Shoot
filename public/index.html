@@ -423,6 +423,8 @@ button.act{font-size:calc(var(--u)*16);padding:calc(var(--u)*7) calc(var(--u)*14
 .side{padding:calc(var(--u)*12);position:static}
 .side h3{font-size:calc(var(--u)*18)}
 .loglist{font-size:calc(var(--u)*14);max-height:calc(var(--u)*600)}
+.card,.shop .card{flex:none;aspect-ratio:140/170}
+.zone>.row{justify-content:center}
 </style>
 </head>
 <body><div id="decor">
@@ -1050,7 +1052,7 @@ lobby();
  const R=document.documentElement,A=()=>document.querySelector('main');
  const ok=()=>A().getBoundingClientRect().height<=innerHeight+.5&&R.scrollWidth<=innerWidth+.5;
  const set=(u,c)=>{R.style.setProperty('--u',u+'px');R.style.setProperty('--sc',c)};
- function best(c){let lo=.35,hi=2.4;set(hi,c);if(ok())return hi;for(let i=0;i<11;i++){const m=(lo+hi)/2;set(m,c);ok()?lo=m:hi=m}return lo}
+ function best(c){let lo=.35,hi=1;set(hi,c);if(ok())return hi;for(let i=0;i<11;i++){const m=(lo+hi)/2;set(m,c);ok()?lo=m:hi=m}return lo}
  function fit(){const a=best(1),b=best(2),c=(a>=b*.85)?1:2;set(c==1?a:b,c)}
  let fitted=false,raf=0;
  const tick=()=>{raf=0;if(!document.querySelector('#app .wrap')){fitted=false;return}if(!fitted){fitted=true;fit()}else if(!ok())fit()};
